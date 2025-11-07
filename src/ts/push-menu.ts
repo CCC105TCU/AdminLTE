@@ -178,6 +178,18 @@ onDOMContentLoaded(() => {
     overlayTouchMoved = false
   }, { passive: false })
 
+  // Handle touch events on sidebar to prevent accidental close when scrolling
+  const sidebar = document.querySelector(SELECTOR_APP_SIDEBAR) as HTMLElement | undefined
+  if (sidebar) {
+    sidebar.addEventListener('touchstart', () => {
+      overlayTouchMoved = false
+    }, { passive: true })
+
+    sidebar.addEventListener('touchmove', () => {
+      overlayTouchMoved = true
+    }, { passive: true })
+  }
+
 
   sidebarOverlay.addEventListener('click', event => {
     event.preventDefault()

@@ -79,6 +79,11 @@ $lte-app-footer-border-top:        $lte-app-footer-border-top-width solid $lte-a
 $lte-app-footer-bg:                var(--#{$prefix}body-bg) !default;
 $lte-app-footer-color:             var(--#{$prefix}secondary-color) !default;
 $lte-zindex-fixed-footer:         $zindex-fixed !default;
+
+// BOXED LAYOUT
+// --------------------------------------------------------
+$boxed-layout-width:              1200px !default;
+$boxed-layout-shadow:             0 0 20px rgba(0, 0, 0, 0.1) !default;
 // CONTENT BOTTOM AREA
 // --------------------------------------------------------
 $lte-app-content-bottom-area-margin-bottom: -$lte-app-main-padding-bottom !default;
