@@ -127,31 +127,36 @@ onDOMContentLoaded(() => {
   const button = document.querySelectorAll(SELECTOR_DATA_TOGGLE)
 
   button.forEach(btn => {
-    btn.addEventListener('click', event => {
-      const target = event.target as HTMLElement
-      const targetItem = target.closest(SELECTOR_NAV_ITEM) as HTMLElement | undefined
-      const targetLink = target.closest(SELECTOR_NAV_LINK) as HTMLAnchorElement | undefined
-      const lteToggleElement = event.currentTarget as HTMLElement
+    // Check if listener is already attached to avoid duplicate bindings
+    if (!btn.hasAttribute('data-lte-listener')) {
+      btn.addEventListener('click', event => {
+        const target = event.target as HTMLElement
+        const targetItem = target.closest(SELECTOR_NAV_ITEM) as HTMLElement | undefined
+        const targetLink = target.closest(SELECTOR_NAV_LINK) as HTMLAnchorElement | undefined
+        const lteToggleElement = event.currentTarget as HTMLElement
 
-      if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
-        event.preventDefault()
-      }
-
-      if (targetItem) {
-        // Read data attributes
-        const accordionAttr = lteToggleElement.dataset.accordion
-        const animationSpeedAttr = lteToggleElement.dataset.animationSpeed
-
-        // Build config from data attributes, fallback to Default
-        const config: Config = {
-          accordion: accordionAttr === undefined ? Default.accordion : accordionAttr === 'true',
-          animationSpeed: animationSpeedAttr === undefined ? Default.animationSpeed : Number(animationSpeedAttr)
+        if (target?.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
+          event.preventDefault()
         }
 
-        const data = new Treeview(targetItem, config)
-        data.toggle()
-      }
-    })
+        if (targetItem) {
+          // Read data attributes
+          const accordionAttr = lteToggleElement.dataset.accordion
+          const animationSpeedAttr = lteToggleElement.dataset.animationSpeed
+
+          // Build config from data attributes, fallback to Default
+          const config: Config = {
+            accordion: accordionAttr === undefined ? Default.accordion : accordionAttr === 'true',
+            animationSpeed: animationSpeedAttr === undefined ? Default.animationSpeed : Number(animationSpeedAttr)
+          }
+
+          const data = new Treeview(targetItem, config)
+          data.toggle()
+        }
+      })
+      // Mark as having a listener
+      btn.setAttribute('data-lte-listener', 'true')
+    }
   })
 })
 
